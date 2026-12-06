@@ -1,13 +1,14 @@
 package fuzs.spikyspikes.common.client.renderer.blockentity;
 
+import com.mojang.blaze3d.platform.Transparency;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import fuzs.spikyspikes.common.client.renderer.blockentity.state.SpikeRenderState;
-import fuzs.spikyspikes.common.client.renderer.rendertype.ModRenderTypes;
 import fuzs.spikyspikes.common.world.level.block.EnchantmentGlintBlock;
 import fuzs.spikyspikes.common.world.level.block.entity.SpikeBlockEntity;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
@@ -22,6 +23,8 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.ModelBakery;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -62,21 +65,12 @@ public class SpikeRenderer implements BlockEntityRenderer<SpikeBlockEntity, Spik
         if (!state.blockModel.isEmpty() && state.blockModel.renderType != null) {
             submitNodeCollector.order(1)
                     .submitCustomGeometry(poseStack,
-                            state.blockModel.renderType,
+                            getFoilRenderType(state.blockModel.renderType),
                             (PoseStack.Pose pose, VertexConsumer vertexConsumer) -> {
                                 this.submitBlockModel(pose, vertexConsumer, state.blockModel, state.lightCoords);
                             });
-            submitNodeCollector.order(2)
-                    .submitCustomGeometry(poseStack,
-                            ModRenderTypes.spikeGlint(),
-                            (PoseStack.Pose pose, VertexConsumer vertexConsumer) -> {
-                                VertexConsumer buffer = new SheetedDecalTextureGenerator(vertexConsumer,
-                                        pose,
-                                        0.0078125F);
-                                this.submitBlockModel(pose, buffer, state.blockModel, state.lightCoords);
-                            });
             if (state.breakProgress != null) {
-                submitNodeCollector.order(3)
+                submitNodeCollector.order(2)
                         .submitCustomGeometry(poseStack,
                                 ModelBakery.DESTROY_TYPES.get(state.breakProgress.progress()),
                                 (PoseStack.Pose pose, VertexConsumer vertexConsumer) -> {
@@ -87,6 +81,15 @@ public class SpikeRenderer implements BlockEntityRenderer<SpikeBlockEntity, Spik
                                 });
             }
         }
+    }
+
+    /**
+     * @see net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo#of(Material.Baked, Transparency,
+     *         int, Direction, int)
+     */
+    private static RenderType getFoilRenderType(RenderType blockRenderType) {
+        return blockRenderType.hasBlending() ? Sheets.translucentBlockItemGlintSheet() :
+                Sheets.cutoutBlockItemGlintSheet();
     }
 
     /**
