@@ -1,7 +1,8 @@
 package fuzs.spikyspikes.common.world.level.block;
 
 import com.google.common.collect.Maps;
-import fuzs.spikyspikes.common.init.ModRegistry;
+import fuzs.spikyspikes.common.init.ModDamageTypes;
+import fuzs.spikyspikes.common.init.ModTags;
 import fuzs.spikyspikes.common.world.damagesource.SpikeDamageSource;
 import fuzs.spikyspikes.common.world.level.block.entity.SpikeBlockEntity;
 import fuzs.spikyspikes.common.world.phys.shapes.CustomOutlineShape;
@@ -216,7 +217,7 @@ public class SpikeBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
 
     @Override
     public FluidState getFluidState(BlockState blockState) {
-        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     @Override
@@ -232,7 +233,7 @@ public class SpikeBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
     @Override
     protected void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier insideBlockEffectApplier, boolean intersectsPosition) {
         if (level instanceof ServerLevel serverLevel && entity instanceof LivingEntity livingEntity
-                && livingEntity.isAlive() && !livingEntity.is(ModRegistry.SPIKE_DAMAGE_IMMUNE_ENTITY_TYPE_TAG)) {
+                && livingEntity.isAlive() && !livingEntity.is(ModTags.EntityTypes.SPIKE_DAMAGE_IMMUNE_ENTITY_TYPE_TAG)) {
             if (!(livingEntity instanceof Player player)
                     || !player.getAbilities().instabuild && !player.getAbilities().invulnerable) {
                 if ((this.spikeMaterial.dealsFinalBlow()
@@ -256,7 +257,7 @@ public class SpikeBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
                         }
 
                         livingEntity.hurtServer(serverLevel,
-                                SpikeDamageSource.source(ModRegistry.SPIKE_DAMAGE_TYPE, level, blockPos),
+                                SpikeDamageSource.source(ModDamageTypes.SPIKE_DAMAGE_TYPE, level, blockPos),
                                 this.spikeMaterial.damageAmount());
                         if (!this.spikeMaterial.dropsMobLoot()) {
                             serverLevel.getGameRules().set(GameRules.MOB_DROPS, doMobLoot, level.getServer());

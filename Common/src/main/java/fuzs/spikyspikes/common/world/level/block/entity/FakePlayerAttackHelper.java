@@ -1,7 +1,7 @@
 package fuzs.spikyspikes.common.world.level.block.entity;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
-import fuzs.spikyspikes.common.init.ModRegistry;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
+import fuzs.spikyspikes.common.init.ModDamageTypes;
 import fuzs.spikyspikes.common.world.damagesource.SpikeDamageSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +35,7 @@ public final class FakePlayerAttackHelper {
      */
     public static void attack(Entity entity, ServerLevel serverLevel, BlockPos pos, Direction direction, float attackDamage, ItemEnchantments itemEnchantments, boolean hurtPlayers) {
         if (entity.isAttackable()) {
-            DamageSource damageSource = SpikeDamageSource.source(ModRegistry.SPIKE_DAMAGE_TYPE,
+            DamageSource damageSource = SpikeDamageSource.source(ModDamageTypes.SPIKE_DAMAGE_TYPE,
                     serverLevel,
                     pos,
                     itemEnchantments);

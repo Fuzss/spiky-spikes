@@ -25,24 +25,14 @@ abstract class ClientLevelFabricMixin extends Level {
     @Final
     private Minecraft minecraft;
 
-    protected ClientLevelFabricMixin(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, boolean isDebug, long biomeZoomSeed, int maxChainedNeighborUpdates) {
-        super(levelData,
-                dimension,
-                registryAccess,
-                dimensionTypeRegistration,
-                isClientSide,
-                isDebug,
-                biomeZoomSeed,
-                maxChainedNeighborUpdates);
+    protected ClientLevelFabricMixin(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, int maxChainedNeighborUpdates) {
+        super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
     }
 
     @Inject(method = "addDestroyBlockEffect", at = @At("HEAD"), cancellable = true)
     public void addDestroyBlockEffect(BlockPos blockPos, BlockState blockState, CallbackInfo callback) {
         if (blockState.getBlock() instanceof SpikeBlock) {
-            if (DestroyEffectsHelper.addDestroyEffects(blockState,
-                    this,
-                    blockPos,
-                    this.minecraft.particleEngine)) {
+            if (DestroyEffectsHelper.addDestroyEffects(blockState, this, blockPos, this.minecraft.particleEngine)) {
                 callback.cancel();
             }
         }

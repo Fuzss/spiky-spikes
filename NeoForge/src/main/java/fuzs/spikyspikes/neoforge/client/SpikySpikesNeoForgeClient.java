@@ -24,13 +24,19 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.DelegateUnbakedModel;
+import net.neoforged.neoforge.client.model.UnbakedModelLoader;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(value = SpikySpikes.MOD_ID, dist = Dist.CLIENT)
 public class SpikySpikesNeoForgeClient {
+
+    private static final DeferredRegister<UnbakedModelLoader<?>> UNBAKED_MODEL_LOADERS = DeferredRegister.create(
+            NeoForgeClientRegistries.Keys.UNBAKED_MODEL_LOADER,
+            SpikySpikes.MOD_ID);
 
     public SpikySpikesNeoForgeClient(ModContainer modContainer) {
         ClientModConstructor.construct(SpikySpikes.MOD_ID, SpikySpikesClient::new);
@@ -39,24 +45,23 @@ public class SpikySpikesNeoForgeClient {
     }
 
     private static void registerLoadingHandlers(IEventBus eventBus) {
-        eventBus.addListener((final ModelEvent.RegisterLoaders event) -> {
-            event.register(SpikeModelGenerator.BUILTIN_SPIKE_MODEL,
-                    (JsonObject jsonObject, JsonDeserializationContext context) -> {
-                        // https://docs.neoforged.net/docs/resources/client/models/modelloaders/#reusing-the-default-model-loader
-                        jsonObject.remove("loader");
-                        return new DelegateUnbakedModel(context.deserialize(jsonObject, UnbakedModel.class)) {
-                            @Override
-                            public TextureSlots.Data textureSlots() {
-                                return SpikeModelGenerator.TEXTURE_SLOTS;
-                            }
+        UNBAKED_MODEL_LOADERS.register(eventBus);
+        UNBAKED_MODEL_LOADERS.register("builtin/spike",
+                () -> (JsonObject jsonObject, JsonDeserializationContext context) -> {
+                    // https://docs.neoforged.net/docs/resources/client/models/modelloaders/#reusing-the-default-model-loader
+                    jsonObject.remove("loader");
+                    return new DelegateUnbakedModel(context.deserialize(jsonObject, UnbakedModel.class)) {
+                        @Override
+                        public TextureSlots.Data textureSlots() {
+                            return SpikeModelGenerator.TEXTURE_SLOTS;
+                        }
 
-                            @Override
-                            public UnbakedGeometry geometry() {
-                                return SpikeModelGenerator::bake;
-                            }
-                        };
-                    });
-        });
+                        @Override
+                        public UnbakedGeometry geometry() {
+                            return SpikeModelGenerator::bake;
+                        }
+                    };
+                });
         eventBus.addListener((final RegisterClientExtensionsEvent event) -> {
             for (Block block : BuiltInRegistries.BLOCK) {
                 if (block instanceof SpikeBlock) {

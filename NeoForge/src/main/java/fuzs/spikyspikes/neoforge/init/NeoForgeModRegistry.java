@@ -1,6 +1,6 @@
 package fuzs.spikyspikes.neoforge.init;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.spikyspikes.common.SpikySpikes;
 import fuzs.spikyspikes.common.init.ModRegistry;
 import fuzs.spikyspikes.neoforge.world.level.block.NeoForgeSpikeBlock;

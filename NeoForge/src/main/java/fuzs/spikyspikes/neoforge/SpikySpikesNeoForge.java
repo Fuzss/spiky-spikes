@@ -8,7 +8,7 @@ import fuzs.spikyspikes.common.data.ModRecipeProvider;
 import fuzs.spikyspikes.common.data.tags.ModBlockTagProvider;
 import fuzs.spikyspikes.common.data.tags.ModEntityTypeTagProvider;
 import fuzs.spikyspikes.common.data.tags.ModItemTagProvider;
-import fuzs.spikyspikes.common.init.ModRegistry;
+import fuzs.spikyspikes.common.init.ModDamageTypes;
 import fuzs.spikyspikes.neoforge.init.NeoForgeModRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -21,7 +21,7 @@ public class SpikySpikesNeoForge {
         NeoForgeModRegistry.bootstrap();
         ModConstructor.construct(SpikySpikes.MOD_ID, SpikySpikes::new);
         DataProviderBuilder.of(SpikySpikes.MOD_ID)
-                .addWorldBootstrap(Registries.DAMAGE_TYPE, ModRegistry::bootstrapDamageTypes)
+                .addWorldBootstrap(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
                 .addLootProvider(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
                 .addProvider(ModBlockTagProvider::new,
                         ModItemTagProvider::new,

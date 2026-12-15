@@ -3,6 +3,7 @@ package fuzs.spikyspikes.common.data.client;
 import fuzs.puzzleslib.common.api.client.data.v3.language.AbstractLanguageProvider;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.spikyspikes.common.SpikySpikes;
+import fuzs.spikyspikes.common.init.ModDamageTypes;
 import fuzs.spikyspikes.common.init.ModRegistry;
 import fuzs.spikyspikes.common.world.level.block.SpikeBlock;
 
@@ -33,7 +34,7 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
                 "Killed mobs drop all loot like when killed by a player. Accepts most sword enchantments.");
         this.add(((SpikeBlock) ModRegistry.NETHERITE_SPIKE_BLOCK.value()).getDescriptionComponent(),
                 "Killed mobs drop all loot like when killed by a player. Accepts most sword enchantments. Resistant to explosions and the wither boss. Does not damage players.");
-        this.addGenericDamageType(ModRegistry.SPIKE_DAMAGE_TYPE, "%1$s now rests in a less spiky world");
-        this.addPlayerDamageType(ModRegistry.SPIKE_DAMAGE_TYPE, "%1$s oversaw a spike trying to flee from %2$s");
+        this.addGenericDamageType(ModDamageTypes.SPIKE_DAMAGE_TYPE, "%1$s now rests in a less spiky world");
+        this.addPlayerDamageType(ModDamageTypes.SPIKE_DAMAGE_TYPE, "%1$s oversaw a spike trying to flee from %2$s");
     }
 }

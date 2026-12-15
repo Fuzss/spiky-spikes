@@ -1,8 +1,7 @@
 package fuzs.spikyspikes.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.spikyspikes.common.SpikySpikes;
 import fuzs.spikyspikes.common.world.item.SpikeItem;
 import fuzs.spikyspikes.common.world.level.block.SpikeBlock;
@@ -10,17 +9,12 @@ import fuzs.spikyspikes.common.world.level.block.SpikeMaterial;
 import fuzs.spikyspikes.common.world.level.block.entity.SpikeBlockEntity;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -85,27 +79,15 @@ public class ModRegistry {
                     GOLDEN_SPIKE_BLOCK.value(),
                     DIAMOND_SPIKE_BLOCK.value(),
                     NETHERITE_SPIKE_BLOCK.value()));
-    public static final ResourceKey<DamageType> SPIKE_DAMAGE_TYPE = REGISTRIES.registerDamageType("spike");
-
-    static final TagFactory TAGS = TagFactory.make(SpikySpikes.MOD_ID);
-    public static final TagKey<Item> SPIKES_ITEM_TAG = TAGS.registerItemTag("spikes");
-    public static final TagKey<Item> ENCHANTABLE_SPIKES_ITEM_TAG = TAGS.registerItemTag("enchantable_spikes");
-    public static final TagKey<EntityType<?>> SPIKE_DAMAGE_IMMUNE_ENTITY_TYPE_TAG = TAGS.registerEntityTypeTag(
-            "spike_damage_immune");
-
     public static void bootstrap() {
         ContentRegistrationHelper.registerTransmuteRecipeSerializers(REGISTRIES);
-    }
-
-    public static void bootstrapDamageTypes(BootstrapContext<DamageType> context) {
-        ContentRegistrationHelper.registerDamageType(context, SPIKE_DAMAGE_TYPE);
     }
 
     public static BlockBehaviour.Properties woodenSpikeProperties() {
         return BlockBehaviour.Properties.of()
                 .mapColor(MapColor.WOOD)
                 .strength(2.0F, 3.0F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .pushReaction(PushReaction.POPPED);
     }
 
@@ -122,7 +104,7 @@ public class ModRegistry {
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 6.0F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .pushReaction(PushReaction.POPPED);
     }
 
@@ -131,7 +113,7 @@ public class ModRegistry {
                 .mapColor(MapColor.GOLD)
                 .requiresCorrectToolForDrops()
                 .strength(3.0F, 6.0F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .pushReaction(PushReaction.POPPED);
     }
 
@@ -140,7 +122,7 @@ public class ModRegistry {
                 .mapColor(MapColor.DIAMOND)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 6.0F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .pushReaction(PushReaction.POPPED);
     }
 
@@ -149,7 +131,7 @@ public class ModRegistry {
                 .mapColor(MapColor.COLOR_BLACK)
                 .requiresCorrectToolForDrops()
                 .strength(50.0F, 1200.0F)
-                .sound(SoundType.NETHERITE_BLOCK)
+                .sound(BlockSoundSets.NETHERITE_BLOCK)
                 .pushReaction(PushReaction.POPPED);
     }
 }

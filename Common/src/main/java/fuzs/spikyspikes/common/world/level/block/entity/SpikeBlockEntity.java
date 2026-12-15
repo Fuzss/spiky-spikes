@@ -5,7 +5,7 @@ import fuzs.spikyspikes.common.init.ModRegistry;
 import fuzs.spikyspikes.common.world.level.block.SpikeBlock;
 import fuzs.spikyspikes.common.world.level.block.SpikeMaterial;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -62,7 +62,7 @@ public class SpikeBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

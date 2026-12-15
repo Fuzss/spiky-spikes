@@ -1,8 +1,8 @@
 package fuzs.spikyspikes.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInBlockModelsContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ItemTooltipRegistry;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.spikyspikes.common.client.renderer.blockentity.SpikeRenderer;
@@ -41,8 +41,8 @@ public class SpikySpikesClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.SPIKE_BLOCK_ENTITY_TYPE.value(), SpikeRenderer::new);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerBlockEntityRenderer(ModRegistry.SPIKE_BLOCK_ENTITY_TYPE, SpikeRenderer::new);
     }
 
     @Override
